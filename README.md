@@ -18,9 +18,3 @@ docker compose up -d
 cd backend
 mvn test
 ```
-
-Lub przez Docker (bez lokalnej instalacji Javy i Mavena):
-```bash
-docker compose --profile test up
-```
-Po pierwszym uruchomieniu kontener `wycena-backend-test` jest widoczny w Docker Desktop GUI w grupie projektu — kolejne uruchomienia testów wykonasz jednym kliknięciem przycisku **Start (▶)** przy `wycena-backend-test`.

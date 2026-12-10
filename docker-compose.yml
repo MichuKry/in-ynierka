@@ -11,7 +11,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wycena_user} -d ${POSTGRES_DB:-wycena_rolet}"]
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wycena_user} -d ${POSTGRES_DB:-wycena_rolet}" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -19,29 +19,14 @@ services:
   redis:
     image: redis:7-alpine
     container_name: wycena-redis
-    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    command: [ "redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru" ]
     ports:
       - "${REDIS_PORT:-6379}:6379"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  backend-test:
-    image: maven:3.9-eclipse-temurin-21
-    container_name: wycena-backend-test
-    profiles: ["test"]
-    working_dir: /app
-    volumes:
-      - ./backend:/app
-      - maven_repo:/root/.m2
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-wycena_rolet}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-wycena_user}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-wycena_dev_pass}
-    command: ["mvn", "clean", "test"]
-
 volumes:
   pgdata:
-  maven_repo:
