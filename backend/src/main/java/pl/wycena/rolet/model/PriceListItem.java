@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.math.BigDecimal;
 
+// pozycja cennika z cenami PA39/PA43 i metadanymi
 public class PriceListItem {
 
     private Long id;
@@ -32,6 +33,7 @@ public class PriceListItem {
         this.priceType = priceType;
     }
 
+    // stawka dla wybranego profilu (domyślnie PA39)
     public BigDecimal getPriceForProfile(BlindProfile profile) {
         if (profile == BlindProfile.PA43 && pa43Price != null && pa43Price.compareTo(BigDecimal.ZERO) > 0) {
             return pa43Price;

@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.math.BigDecimal;
 
+// pozycja zestawienia składników wyceny (np. do PDF)
 public class OrderComponentSummary {
 
     private String name;

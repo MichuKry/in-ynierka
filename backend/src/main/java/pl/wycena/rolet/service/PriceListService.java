@@ -8,6 +8,7 @@ import pl.wycena.rolet.model.PriceListItem;
 import java.util.List;
 import java.util.Optional;
 
+// odczyt cennika z PostgreSQL
 @Service
 public class PriceListService {
 
@@ -38,6 +39,7 @@ public class PriceListService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    // aktywne pozycje wybranej kategorii
     public List<PriceListItem> findByCategory(String category) {
         String sql = """
                 SELECT id, category, name, description, pa39_price, pa43_price, price_type,
@@ -49,6 +51,7 @@ public class PriceListService {
         return jdbcTemplate.query(sql, ROW_MAPPER, category);
     }
 
+    // wszystkie aktywne pozycje cennika
     public List<PriceListItem> findAllActive() {
         String sql = """
                 SELECT id, category, name, description, pa39_price, pa43_price, price_type,
@@ -60,6 +63,7 @@ public class PriceListService {
         return jdbcTemplate.query(sql, ROW_MAPPER);
     }
 
+    // pozycja cennika po kategorii i nazwie
     public Optional<PriceListItem> findByCategoryAndName(String category, String name) {
         String sql = """
                 SELECT id, category, name, description, pa39_price, pa43_price, price_type,
@@ -71,6 +75,7 @@ public class PriceListService {
         return rows.stream().findFirst();
     }
 
+    // dopłata kolorystyczna dla grupy wybranego koloru
     public Optional<PriceListItem> findColorSurcharge(String colorName) {
         Optional<PriceListItem> color = findByCategoryAndName("kolory", colorName);
         if (color.isEmpty() || color.get().getColorGroup() == null) {
@@ -79,6 +84,7 @@ public class PriceListService {
         return findByCategoryAndName("kolory_ceny", color.get().getColorGroup());
     }
 
+    // najsłabszy aktywny silnik o wymaganym momencie (Nm)
     public Optional<PriceListItem> findMotorByTorqueNm(int torqueNm) {
         String sql = """
                 SELECT id, category, name, description, pa39_price, pa43_price, price_type,

@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.math.BigDecimal;
 
+// skrócony widok oferty na listę
 public class OfferListItem {
 
     private Long id;

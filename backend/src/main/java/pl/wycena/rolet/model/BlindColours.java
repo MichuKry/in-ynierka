@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.util.Objects;
 
+// kolorystyka rolety (1 kolor lub 6 osobnych elementów)
 public class BlindColours {
 
     private String boxOut = "";
@@ -23,6 +24,7 @@ public class BlindColours {
         this.adapter = singleColour;
     }
 
+    // jednolity kolor na wszystkich elementach
     public boolean isWholeColour() {
         return Objects.equals(boxOut, boxIn)
                 && Objects.equals(boxOut, profile)

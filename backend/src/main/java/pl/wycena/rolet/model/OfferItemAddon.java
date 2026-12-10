@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.math.BigDecimal;
 
+// dodatek konstrukcyjny lub element automatyki
 public class OfferItemAddon {
 
     private String addonKind;

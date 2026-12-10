@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+// pojedyncza pozycja oferty (roleta standardowa lub nadrzędna przy podziale)
 public class OfferItem {
 
     private int positionIndex;

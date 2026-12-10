@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+// główny model oferty (klient, VAT, waluta, pozycje, sumy)
 public class Offer {
 
     private Long id;

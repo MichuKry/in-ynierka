@@ -2,6 +2,7 @@ package pl.wycena.rolet.model;
 
 import java.math.BigDecimal;
 
+// pojedyncza sekcja rolety dzielonej
 public class OfferItemPart {
 
     private int partIndex;

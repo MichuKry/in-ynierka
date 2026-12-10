@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+// silnik wyceny rolet (obliczenia na BigDecimal)
 @Service
 public class PricingService {
 
@@ -29,6 +30,7 @@ public class PricingService {
     private static final BigDecimal THOUSAND = new BigDecimal("1000");
     private static final BigDecimal HUNDRED = new BigDecimal("100");
 
+    // suma netto i brutto całej oferty (zaokrąglenie dopiero na końcu)
     public Offer calculateOffer(Offer offer) {
         BigDecimal sumNetPln = BigDecimal.ZERO;
 
@@ -61,6 +63,7 @@ public class PricingService {
         return offer;
     }
 
+    // parametry techniczne i cena netto jednej pozycji
     public OfferItem calculateItem(OfferItem item) {
         validatePositiveDimensions(item.getWidthMm(), item.getHeightWithBoxMm(), "rolety");
         if (item.getCount() <= 0) {
@@ -133,6 +136,7 @@ public class PricingService {
         return item;
     }
 
+    // roleta dzielona (próg PA43 i min. 1,5 m² osobno dla każdej części)
     private void calculateDividedItem(OfferItem item) {
         int sumPartsWidthMm = 0;
         BigDecimal partsPrice = BigDecimal.ZERO;
@@ -234,6 +238,7 @@ public class PricingService {
         item.setItemTotalNet(unitPriceNet.multiply(BigDecimal.valueOf(item.getCount())));
     }
 
+    // dobór profilu PA43 (> 6 m² lub > 2,5 m) albo PA39
     public BlindProfile pickProfile(BigDecimal areaWithBoxM2, BigDecimal widthM) {
         if (areaWithBoxM2.compareTo(PA43_AREA_THRESHOLD_M2) > 0 || widthM.compareTo(PA43_WIDTH_THRESHOLD_M) > 0) {
             return BlindProfile.PA43;
@@ -241,6 +246,7 @@ public class PricingService {
         return BlindProfile.PA39;
     }
 
+    // dobór mocy silnika (Nm) według ciężaru pancerza
     public int suggestMotorNm(BigDecimal weightKg) {
         if (weightKg.compareTo(new BigDecimal("6")) <= 0) {
             return 6;
@@ -257,6 +263,7 @@ public class PricingService {
         return 30;
     }
 
+    // suma dodatków lub automatyki dla pozycji
     public BigDecimal calculateAddons(
             List<OfferItemAddon> list,
             BigDecimal widthM,
@@ -276,6 +283,7 @@ public class PricingService {
         return sum;
     }
 
+    // koszt pojedynczej pozycji cennika
     public BigDecimal calculatePriceListElement(
             PriceListItem element,
             BlindProfile profile,
@@ -291,6 +299,7 @@ public class PricingService {
         return calculateRawPrice(price, element.getPriceType(), widthM, blindHeightM, areaM2, modelPrice, 1);
     }
 
+    // przeliczenie stawki według typu ceny (m2, mbS, mbW, szt, %)
     private BigDecimal calculateRawPrice(
             BigDecimal price,
             String priceTypeCode,
@@ -313,6 +322,7 @@ public class PricingService {
         };
     }
 
+    // zestawienie składników oferty w PLN netto
     public List<OrderComponentSummary> buildSummary(Offer offer) {
         List<OrderComponentSummary> result = new ArrayList<>();
         if (offer.getItems() == null) {
@@ -445,6 +455,7 @@ public class PricingService {
         };
     }
 
+    // kopia oferty jako nowy szkic
     public Offer duplicateOffer(Offer source) {
         Offer copy = new Offer();
         copy.setStatus("SZKIC");

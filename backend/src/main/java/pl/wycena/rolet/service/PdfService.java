@@ -24,6 +24,7 @@ import java.math.RoundingMode;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+// generator ofert PDF w pamięci (OpenPDF)
 @Service
 public class PdfService {
 
@@ -34,6 +35,7 @@ public class PdfService {
         this.pricingService = pricingService;
     }
 
+    // wygenerowanie oferty PDF jako tablicy bajtów
     public byte[] generateOfferPdf(Offer offer) {
         pricingService.calculateOffer(offer);
 
@@ -97,6 +99,7 @@ public class PdfService {
         }
     }
 
+    // sekcja pojedynczej pozycji oferty w PDF
     private void writeOfferItem(Document doc, OfferItem item, Font regular, Font bold, String currencySymbol)
             throws DocumentException {
         doc.add(paragraph("Pozycja " + item.getPositionIndex() + " | Ilość: " + item.getCount(), Element.ALIGN_RIGHT, bold));
@@ -141,6 +144,7 @@ public class PdfService {
         doc.add(paragraph("--------------------------------------------------", Element.ALIGN_CENTER, regular));
     }
 
+    // kolor całościowy lub 6 osobnych elementów
     private void writeColours(Document doc, BlindColours colours, Font regular) throws DocumentException {
         if (colours == null) {
             return;
@@ -175,6 +179,7 @@ public class PdfService {
         return p;
     }
 
+    // osadzona czcionka TTF z obsługą polskich znaków
     private Font loadFont(List<String> classpathLocations, float size, int fallbackStyle) throws IOException, DocumentException {
         for (String location : classpathLocations) {
             ClassPathResource resource = new ClassPathResource(location);
