@@ -28,5 +28,20 @@ services:
       timeout: 5s
       retries: 10
 
+  backend-test:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: wycena-backend-test
+    profiles: ["test"]
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - maven_repo:/root/.m2
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-wycena_rolet}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-wycena_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-wycena_dev_pass}
+    command: ["mvn", "clean", "test"]
+
 volumes:
   pgdata:
+  maven_repo:

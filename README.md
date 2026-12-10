@@ -19,4 +19,8 @@ cd backend
 mvn test
 ```
 
-> **Uwaga dot. polskich znaków w PDF:** Aby `PdfService` używał osadzonych czcionek Unicode, umieść pliki `arialuni-Regular.ttf` oraz `arialuni-Bold.ttf` w katalogu `backend/src/main/resources/` (lub `backend/src/main/resources/fonts/`).
+Lub przez Docker (bez lokalnej instalacji Javy i Mavena):
+```bash
+docker compose --profile test up
+```
+Po pierwszym uruchomieniu kontener `wycena-backend-test` jest widoczny w Docker Desktop GUI w grupie projektu — kolejne uruchomienia testów wykonasz jednym kliknięciem przycisku **Start (▶)** przy `wycena-backend-test`.
