@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: wycena-rolet-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/wycena_rolet}
+    username: ${SPRING_DATASOURCE_USERNAME:wycena_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:wycena_dev_pass}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origin: ${APP_CORS_ALLOWED_ORIGIN:http://localhost:5173}

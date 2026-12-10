@@ -1,0 +1,38 @@
+# Java / Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+
+# Node / Vite / React
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Zmienne środowiskowe i sekrety
+.env
+.env.*
+!.env.example
+
+# IDE / System
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logi i pliki tymczasowe
+*.log
+backups/
+*.sql.gz
+
+# Lokalne pliki kontekstu agenta i materiały pomocnicze
+AGENTS.md
+GEMINI.md
+.agents/
+.agent/
+*.pptx
