@@ -6,10 +6,9 @@ services:
       POSTGRES_USER: sunco
       POSTGRES_PASSWORD: sunco123
     ports:
-      - "5432:5432"
+      - "5434:5432"    # ← TO MUSI BYĆ!
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
       - pgdata:/var/lib/postgresql/data
-
 volumes:
   pgdata:
