@@ -12,8 +12,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+// testy eksportu i importu ofert w JSON
 class OfferJsonServiceTest {
 
+    // zachowanie numeru i sum oferty po eksporcie i imporcie JSON
     @Test
     void exportsAndImportsOfferPreservingCalculations() {
         PricingService pricingService = new PricingService();

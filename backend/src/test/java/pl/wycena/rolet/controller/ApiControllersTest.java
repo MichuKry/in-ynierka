@@ -21,8 +21,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+// testy jednostkowe kontrolerów REST (/api/v1)
 class ApiControllersTest {
 
+    // odczyt cennika filtrowanego po kategorii
     @Test
     void returnsPricelistByCategory() throws Exception {
         PriceListService priceListService = mock(PriceListService.class);
@@ -39,6 +41,7 @@ class ApiControllersTest {
                 .andExpect(jsonPath("$[0].name").value("RONDO"));
     }
 
+    // obsługa 404 przy braku kontrahenta
     @Test
     void returns404WhenClientMissing() throws Exception {
         ClientService clientService = mock(ClientService.class);
@@ -53,6 +56,7 @@ class ApiControllersTest {
                 .andExpect(jsonPath("$.error").value("Brak klienta"));
     }
 
+    // walidacja pustej nazwy firmy (400 Bad Request)
     @Test
     void rejectsEmptyCompanyNameWhenCreatingClient() throws Exception {
         ClientService clientService = mock(ClientService.class);
@@ -67,6 +71,7 @@ class ApiControllersTest {
                 .andExpect(jsonPath("$.error").value("Nazwa firmy jest wymagana"));
     }
 
+    // wycena pojedynczej rolety przez POST /api/v1/quote/calculate
     @Test
     void calculatesQuoteItemViaRest() throws Exception {
         PricingService pricingService = new PricingService();

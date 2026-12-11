@@ -12,8 +12,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+// testy generatora PDF (OpenPDF)
 class PdfServiceTest {
 
+    // generowanie poprawnego pliku %PDF w pamięci dla oferty z polskimi znakami
     @Test
     void generatesValidPdfBytesInMemory() {
         PricingService pricingService = new PricingService();

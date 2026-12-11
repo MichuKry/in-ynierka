@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+// testy logiki wyceny i scenariusze referencyjne
 class PricingServiceTest {
 
     private final PricingService pricingService = new PricingService();
@@ -36,6 +37,7 @@ class PricingServiceTest {
         return model;
     }
 
+    // zaokrąglenie dopiero na końcowej sumie netto i brutto oferty
     @Test
     void roundsOnlyAtFinalOfferTotal() {
         OfferItem item = new OfferItem();
@@ -56,6 +58,7 @@ class PricingServiceTest {
         assertEquals(new BigDecimal("1071.02"), offer.getTotalGross());
     }
 
+    // minimalna powierzchnia rozliczeniowa 1,5 m²
     @Test
     void appliesMinimumAreaOf1500000Mm2() {
         OfferItem item = new OfferItem();
@@ -75,6 +78,7 @@ class PricingServiceTest {
         assertEquals(new BigDecimal("369.00"), offer.getTotalGross());
     }
 
+    // przełączenie na profil PA43 (> 6 m² lub > 2,5 m) z wyjątkiem ręcznej blokady
     @Test
     void switchesProfileToPa43WhenOverThresholdUnlessLocked() {
         OfferItem byWidth = new OfferItem();
@@ -112,6 +116,7 @@ class PricingServiceTest {
         assertEquals(BlindProfile.PA39, locked.getProfile());
     }
 
+    // dobór mocy silnika (6–30 Nm) na podstawie ciężaru pancerza
     @Test
     void suggestsMotorTorqueByWeightThresholds() {
         assertEquals(6, pricingService.suggestMotorNm(new BigDecimal("6.00")));
@@ -124,6 +129,7 @@ class PricingServiceTest {
         assertEquals(30, pricingService.suggestMotorNm(new BigDecimal("20.01")));
     }
 
+    // obsługa 5 typów cen (m2, mbS, mbW, szt, %) i minimum 100 zł dla narzutu %
     @Test
     void supportsAllFivePriceTypesAndMinimum100PlnForPercent() {
         OfferItem item = new OfferItem();
@@ -159,6 +165,7 @@ class PricingServiceTest {
         assertEquals(new BigDecimal("600.00"), smallOffer.getTotalNet());
     }
 
+    // roleta dzielona: próg PA43 i min. 1,5 m² osobno na część + przeniesienie napędu
     @Test
     void calculatesDividedBlindPerPartWithTransferDrive() {
         OfferItem item = new OfferItem();
@@ -200,6 +207,7 @@ class PricingServiceTest {
         assertEquals(new BigDecimal("1860.00"), offer.getTotalNet());
     }
 
+    // odrzucenie podziału, gdy suma szerokości części przekracza szerokość rolety
     @Test
     void rejectsDividedBlindWhenPartsExceedTotalWidth() {
         OfferItem item = new OfferItem();
@@ -221,6 +229,7 @@ class PricingServiceTest {
         assertThrows(IllegalArgumentException.class, () -> pricingService.calculateItem(item));
     }
 
+    // przeliczenie waluty EUR po zadanym kursie oraz stawki VAT 8%
     @Test
     void convertsCurrencyToEurAndApplies8PercentVat() {
         OfferItem item = new OfferItem();
@@ -244,6 +253,7 @@ class PricingServiceTest {
         assertEquals(new BigDecimal("304.94"), offer.getTotalGross());
     }
 
+    // głębokie duplikowanie oferty jako niezależny szkic
     @Test
     void duplicatesOfferAsIndependentDraft() {
         OfferItem item = new OfferItem();
@@ -271,6 +281,7 @@ class PricingServiceTest {
         assertNotSame(source.getItems().get(0), copy.getItems().get(0));
     }
 
+    // 20 scenariuszy referencyjnych (wymiary, progi PA39/PA43, waluta, VAT, dopłata)
     @ParameterizedTest(name = "Golden-master #{0}: {1}x{2}mm x{3} ({4}, VAT {5}%) -> netto={10}, brutto={11}")
     @CsvSource({
             "1,  1000, 1000, 1, PLN, 23, 190, 210, 0,   0,   285.00,  350.55",
