@@ -8,6 +8,8 @@ import java.util.List;
 // główny model oferty (klient, VAT, waluta, pozycje, sumy)
 public class Offer {
 
+    private static final int DEFAULT_VAT_RATE = 23;
+
     private Long id;
     private String offerNumber;
     private String status = "SZKIC";
@@ -19,7 +21,7 @@ public class Offer {
     private String customOrder = "";
     private BigDecimal customOrderValue = BigDecimal.ZERO;
     private LocalDate offerDate = LocalDate.now();
-    private List<OfferItem> items = new ArrayList<>();
+    private List<OfferItem> items = new ArrayList<OfferItem>();
     private BigDecimal totalNet = BigDecimal.ZERO;
     private BigDecimal totalGross = BigDecimal.ZERO;
 

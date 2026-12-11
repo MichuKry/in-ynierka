@@ -26,6 +26,7 @@ public class BlindColours {
 
     // jednolity kolor na wszystkich elementach
     public boolean isWholeColour() {
+        boolean sameBox = Objects.equals(boxOut, boxIn);
         return Objects.equals(boxOut, boxIn)
                 && Objects.equals(boxOut, profile)
                 && Objects.equals(boxOut, botList)

@@ -198,4 +198,8 @@ public class PdfService {
         }
         return value.setScale(scale, RoundingMode.HALF_UP).toPlainString();
     }
+
+    private String safeText(String value) {
+        return value != null ? value : "";
+    }
 }

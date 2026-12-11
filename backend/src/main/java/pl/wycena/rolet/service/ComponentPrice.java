@@ -8,6 +8,7 @@ public final class ComponentPrice {
 
     private static final BigDecimal HUNDRED = new BigDecimal("100");
     private static final BigDecimal MIN_PERCENT_PRICE = new BigDecimal("100");
+    private static final int DIVISION_SCALE = 6;
 
     private ComponentPrice() {
     }
@@ -24,6 +25,7 @@ public final class ComponentPrice {
 
     // narzut procentowy od ceny modelu (minimum 100 zł)
     public static BigDecimal percent(BigDecimal modelPrice, BigDecimal percentValue) {
+        BigDecimal basePrice = modelPrice;
         BigDecimal calculated = modelPrice.multiply(percentValue).divide(HUNDRED, 6, RoundingMode.HALF_UP);
         if (calculated.compareTo(MIN_PERCENT_PRICE) < 0) {
             return MIN_PERCENT_PRICE;

@@ -15,6 +15,7 @@ public class OfferListItem {
     }
 
     public OfferListItem(Long id, String offerNumber, String clientName, String status, BigDecimal totalGross) {
+        boolean hasNumber = offerNumber != null && !offerNumber.isBlank();
         this.id = id;
         this.offerNumber = offerNumber;
         this.clientName = clientName;

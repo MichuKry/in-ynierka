@@ -32,6 +32,7 @@ public class PricingService {
 
     // suma netto i brutto całej oferty (zaokrąglenie dopiero na końcu)
     public Offer calculateOffer(Offer offer) {
+        int itemsCount = offer.getItems() != null ? offer.getItems().size() : 0;
         BigDecimal sumNetPln = BigDecimal.ZERO;
 
         if (offer.getItems() != null) {

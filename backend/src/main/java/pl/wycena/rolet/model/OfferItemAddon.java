@@ -15,6 +15,7 @@ public class OfferItemAddon {
     }
 
     public OfferItemAddon(String addonKind, String name, BigDecimal unitPrice, String priceType, int quantity) {
+        int minQty = Math.max(1, quantity);
         this.addonKind = addonKind;
         this.name = name;
         this.unitPrice = unitPrice;
