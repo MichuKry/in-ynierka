@@ -1,0 +1,168 @@
+:root {
+  --bg: #fbf8ec;
+  --bg-glow-1: rgba(253, 230, 138, 0.45);
+  --bg-glow-2: rgba(167, 218, 220, 0.35);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface-2: #f6f4ee;
+  --border: #e7e2d4;
+  --text: #1c2226;
+  --muted: #6b7075;
+  --primary: #0f6478;
+  --primary-hover: #0b5263;
+  --primary-soft: #e2f0f2;
+  --on-primary: #ffffff;
+  --accent: #fde68a;
+  --accent-2: #fbd567;
+  --accent-text: #4a3b06;
+  --info-bg: #dcedf0;
+  --info-text: #134a57;
+  --warn-bg: #fdecb0;
+  --warn-text: #5a4407;
+  --danger: #c0392b;
+  --shadow: 0 10px 30px -18px rgba(60, 50, 20, 0.35);
+  --radius: 18px;
+  --radius-sm: 12px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e181d;
+  --bg-glow-1: rgba(180, 150, 60, 0.12);
+  --bg-glow-2: rgba(30, 120, 140, 0.18);
+  --surface: rgba(30, 44, 51, 0.82);
+  --surface-solid: #1d2b32;
+  --surface-2: #26363e;
+  --border: #33454e;
+  --text: #eef2f3;
+  --muted: #9aa7ad;
+  --primary: #1b8aa1;
+  --primary-hover: #22a0ba;
+  --primary-soft: #1d3d46;
+  --on-primary: #ffffff;
+  --accent: #4a4a2c;
+  --accent-2: #3c3d27;
+  --accent-text: #f7e7a6;
+  --info-bg: #1e3e47;
+  --info-text: #bfe5ec;
+  --warn-bg: #4a4122;
+  --warn-text: #f8e3a0;
+  --danger: #ff8a7a;
+  --shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--bg-glow-1), transparent 70%),
+    radial-gradient(700px 500px at 0% 100%, var(--bg-glow-2), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px max(4vw, 16px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.topnav {
+  display: flex;
+  gap: 4px;
+}
+
+.topnav a {
+  padding: 7px 13px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topnav a.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.theme-switch {
+  margin-left: auto;
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.theme-switch button {
+  border: 0;
+  background: none;
+  padding: 7px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.theme-switch button.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px max(4vw, 16px) 48px;
+}
+
+@media (max-width: 760px) {
+  .topnav {
+    display: none;
+  }
+
+  .theme-switch button span {
+    display: none;
+  }
+}
