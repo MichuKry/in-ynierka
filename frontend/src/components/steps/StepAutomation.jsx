@@ -11,7 +11,7 @@ export default function StepAutomation({ form, errors, quote, pricelist, onChang
   const fromProducer = pricelist.silniki.filter((s) => s.producer === producer)
   const powers = [...new Set(fromProducer.map((s) => s.nm))].sort((a, b) => a - b)
   const motors = fromProducer.filter((s) => power === 'all' || s.nm === power)
-  const remotes = pricelist.piloty.filter((p) => p.producer === producer || producer === 'Simu' || producer === 'Selve')
+  const remotes = pricelist.piloty.filter((p) => !p.producer || p.producer === producer || producer === 'Simu' || producer === 'Selve')
 
   function pickProducer(p) {
     setProducer(p)
@@ -31,10 +31,14 @@ export default function StepAutomation({ form, errors, quote, pricelist, onChang
 
       {form.control === 'motor' && (
         <>
-          <Card title="Producent">
-            <Chips label="Producent" value={producer} onChange={pickProducer}
-              options={producers.map((p) => ({ value: p, label: p }))} />
-            <h3 className="card-title card-title-sub">Moc</h3>
+          <Card title={producers.length > 1 ? 'Producent' : 'Moc'}>
+            {producers.length > 1 && (
+              <>
+                <Chips label="Producent" value={producer} onChange={pickProducer}
+                  options={producers.map((p) => ({ value: p, label: p }))} />
+                <h3 className="card-title card-title-sub">Moc</h3>
+              </>
+            )}
             <Chips label="Moc" value={power} onChange={setPower}
               options={[{ value: 'all', label: 'Wszystkie' }, ...powers.map((n) => ({ value: n, label: `${n} Nm` }))]} />
           </Card>
@@ -51,7 +55,7 @@ export default function StepAutomation({ form, errors, quote, pricelist, onChang
             {errors.motorId && <span className="field-error">{errors.motorId}</span>}
           </Card>
 
-          <Card title="Pilot">
+          <Card title="Pilot i sterowanie">
             <div className="stack">
               <RadioCard checked={!form.remoteId} onSelect={() => onChange('remoteId', null)} title="Bez pilota" />
               {remotes.map((p) => (

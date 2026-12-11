@@ -1,5 +1,15 @@
 import { Card, Chips, Counter, Notice, RadioCard, Segmented } from '../ui'
 
+function colourHint(kolory, profile) {
+  return kolory
+    .filter((k) => (profile === 'PA43' ? k.pricePa43 : k.pricePa39) > 0)
+    .map((k) => {
+      const p = profile === 'PA43' ? k.pricePa43 : k.pricePa39
+      return `${k.name}: +${p}${k.priceType === '%' ? '% (min. 100 zł)' : ' zł/m²'}`
+    })
+    .join('. ')
+}
+
 export default function StepDimensions({ form, errors, touched, pricelist, onChange, onModelChange, onProfileChange, onBlur }) {
   const model = pricelist.modele.find((m) => m.id === form.modelId)
   const w = Number(form.widthMm)
@@ -67,7 +77,7 @@ export default function StepDimensions({ form, errors, touched, pricelist, onCha
             <h3 className="card-title">Kolor</h3>
             <Segmented label="Kolor" value={form.colourId} onChange={(v) => onChange('colourId', v)}
               options={pricelist.kolory.map((k) => ({ value: k.id, label: k.name }))} />
-            <p className="hint">Drewnopodobny: +10 zł/m². Niestandardowy: +20 zł/m².</p>
+            <p className="hint">{colourHint(pricelist.kolory, form.profile)}</p>
           </div>
         </div>
       </Card>

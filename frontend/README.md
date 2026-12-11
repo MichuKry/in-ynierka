@@ -8,6 +8,6 @@ npm run dev
 
 Aplikacja startuje na http://localhost:5173 (ten adres jest dopuszczony w CORS backendu).
 
-- `VITE_API_URL` – adres API (domyślnie backend Spring na porcie 8081).
-- `VITE_USE_MOCK=true` – wszystko liczone lokalnie, bez backendu.
-- Przy `VITE_USE_MOCK=false`: jeśli backend nie odpowiada, cennik nie ma cen albo nie ma jeszcze `/quote/calculate`, frontend przełącza się na cennik i wycenę lokalną (komunikat w konsoli przeglądarki).
+- `VITE_API_URL` – adres API, domyślnie `http://localhost:8080/api/v1`.
+- `VITE_USE_MOCK=true` – cennik i wycena liczone lokalnie, bez backendu.
+- Przy `VITE_USE_MOCK=false` cennik pochodzi z `GET /api/v1/pricelist`, a cena z `POST /api/v1/quote/calculate`. Jeśli backend nie odpowiada, formularz przełącza się na cennik lokalny.

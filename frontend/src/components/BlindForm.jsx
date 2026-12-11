@@ -52,7 +52,8 @@ export default function BlindForm({ pricelist, onAdd, onCancel }) {
     addons: form.addons,
     addonIds: form.addons.map((a) => a.id),
     count: Number(form.count),
-  }), [form])
+    profileLocked,
+  }), [form, profileLocked])
   const debouncedRequest = useDebounce(request, 350)
   const canQuote = Object.keys(validateDimensions(debouncedRequest)).length === 0
 
@@ -64,7 +65,7 @@ export default function BlindForm({ pricelist, onAdd, onCancel }) {
     calculateQuote(debouncedRequest, controller.signal)
       .then(setQuote)
       .catch((e) => {
-        if (e.name !== 'AbortError') setQuoteError('Nie udało się policzyć ceny. Sprawdź połączenie z serwerem.')
+        if (e.name !== 'AbortError') setQuoteError(`Nie udało się policzyć ceny: ${e.message}`)
       })
       .finally(() => setLoading(false))
     return () => controller.abort()
@@ -86,7 +87,7 @@ export default function BlindForm({ pricelist, onAdd, onCancel }) {
 
   function changeModel(id) {
     const m = pricelist.modele.find((x) => x.id === id)
-    setForm((f) => ({ ...f, modelId: id, boxMm: m.boxes.includes(f.boxMm) ? f.boxMm : null }))
+    setForm((f) => ({ ...f, modelId: id, boxMm: m.boxes.includes(f.boxMm) ? f.boxMm : m.defaultBox ?? null }))
   }
 
   function changeProfile(p) {
